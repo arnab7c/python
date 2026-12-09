@@ -6,8 +6,8 @@ from fastapi import FastAPI, Form, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 
 # Import existing RAG function
-from src.Retriever import Retriever
-from src.Utility import setup_logger
+from src.chatbot.Retriever import Retriever
+from src.chatbot.Utility import setup_logger
 
 app = FastAPI()
 retriever = Retriever()

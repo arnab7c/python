@@ -3,7 +3,7 @@ app:
   seed: 42
 
 paths:
-  base_dir: "/Users/papai/PycharmProjects/GenAI/"
+  base_dir: "/Users/papai/workspace/python/"
   raw_data_dir: "data/raw"
   processed_data_dir: "data/processed"
   index_dir: "data/index"

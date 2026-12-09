@@ -8,8 +8,9 @@ def get_config():
     load_dotenv()
     # Load base.yaml configuration
     # script_dir = os.path.dirname(os.path.abspath(__file__))
-    parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    config_path = os.path.join(parent_dir, "configs", "base.yaml")
+    #parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    config_path = os.path.join(project_root, "configs", "base.yaml")
 
     try:
         with open(config_path, "r") as file:

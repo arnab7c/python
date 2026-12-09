@@ -12,7 +12,7 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_ollama import ChatOllama
 from langchain_google_genai import ChatGoogleGenerativeAI
 
-import src.Utility as Utility
+import src.chatbot.Utility as Utility
 
 logger = Utility.setup_logger("Retriever.log")
 load_dotenv()

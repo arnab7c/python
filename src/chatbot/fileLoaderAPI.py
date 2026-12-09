@@ -3,10 +3,10 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from typing import List
 from pathlib import Path
 import shutil
-from src.Utility import get_base_dir, get_raw_data_directory,setup_logger
+from src.chatbot.Utility import get_base_dir, get_raw_data_directory,setup_logger
 import os
 import logging
-import src.Ingestion as Ingestion
+import src.chatbot.Ingestion as Ingestion
 from threading import Event
 
 
@@ -17,7 +17,9 @@ class FileLoader:
 
         # Resolve paths safely
         self.base_dir = get_base_dir()
-        self.upload_dir = get_raw_data_directory()
+        # Same location Ingestion reads from: <base_dir>/<raw_data_dir>
+        self.upload_dir = os.path.join(self.base_dir, get_raw_data_directory())
+        os.makedirs(self.upload_dir, exist_ok=True)
 
         log_file = "FileLoader.log"
         self.logger = setup_logger(log_file)
@@ -43,6 +45,9 @@ class FileLoader:
         ):
             saved_files = []
 
+            # Create data/raw if it was deleted after startup
+            os.makedirs(self.upload_dir, exist_ok=True)
+
             for file in files:
                 safe_name = Path(file.filename).name
                 extension = Path(safe_name).suffix.lower().replace(".", "")
@@ -51,10 +56,10 @@ class FileLoader:
                 with open(destination, "wb") as buffer:
                     shutil.copyfileobj(file.file, buffer)
 
-                    # Schedule GenAI ingestion
-                    background_tasks.add_task(
-                        self.ingestion(safe_name, extension,self.stop_event)
-                    )
+                # Schedule GenAI ingestion after the file is fully written and closed
+                background_tasks.add_task(
+                    self.ingestion, safe_name, extension, self.stop_event
+                )
 
                 saved_files.append(safe_name)
 

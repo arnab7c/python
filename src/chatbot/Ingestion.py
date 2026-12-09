@@ -7,7 +7,7 @@ from langchain_core.documents import Document
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-import src.Utility as Utility
+import src.chatbot.Utility as Utility
 from threading import Event
 
 class Ingestion:
